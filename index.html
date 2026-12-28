@@ -287,7 +287,7 @@ function workLabels(){const b=safeName($('#setB').value),a=safeName($('#setA').v
 $('#setA').oninput=$('#setB').oninput=workLabels;
 function openSetup(){const s=setup();$('#setA').value=s.a||'';$('#setB').value=s.b||'';$('#setLo').value=s.lo??'';$('#setHi').value=s.hi??'';for(const k in SET)if(s[k]!=null)$('#'+SET[k]).value=s[k];workLabels();$('#setCancel').hidden=!s.a;$('#setMsg').textContent='';$('#setup').hidden=false;$('main').hidden=true;drawPin();scrollTo(0,0)}
 function closeSetup(){$('#setup').hidden=true;$('main').hidden=false;drawPin();route();scrollTo(0,0)}
-$('#setBtn').onclick=openSetup;$('#setCancel').onclick=closeSetup;
+$('#setBtn').onclick=()=>$('#setup').hidden?openSetup():closeSetup();$('#setCancel').onclick=closeSetup;
 $('#setup').onsubmit=e=>{e.preventDefault();const o={...setup(),a:safeName($('#setA').value),b:safeName($('#setB').value),lo:toNum($('#setLo').value),hi:toNum($('#setHi').value),ts:Date.now()};for(const k in SET)o[k]=$('#'+SET[k]).value.trim();
  if(!o.a){$('#setMsg').textContent='Add your name first.';return}if(o.a===o.b){$('#setMsg').textContent='Use two different names, so your votes stay apart.';return}
  S.prof.setup=o;put('profile/setup',o);applySetup();closeSetup()};
