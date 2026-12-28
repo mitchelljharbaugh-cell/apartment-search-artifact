@@ -7,6 +7,7 @@ A place to collect, compare and choose your next rental, for one person or two. 
 - **Have Claude look.** It searches the web for places in your city and budget, with a link to each one.
 - **Know the catch.** Claude checks each place against your must-haves and names the biggest drawback.
 - **Check the commute.** Claude gives a rough guess, and one tap opens the real route in Google Maps.
+- **Walk through it in 3D.** Add a picture of the floor plan, or photos of the rooms, and Claude builds the place in 3D. Enter your sofa, bed and table sizes once, and see whether they fit in each place.
 - **Vote on your own.** With two people, neither sees the other's vote until they've cast their own.
 - **Compare and choose.** Say what matters to each of you, see every place side by side, then ask Claude to pick one and say why.
 
@@ -58,6 +59,7 @@ Do this as part of setup: it's what makes it feel like an app. The page shows th
 - Claude can't open links to listing sites from inside the page. Pasting the listing's text or adding screenshots works best. A link or a building's name on its own gets looked up on the web instead.
 - Web results can be old. Places found that way stay marked until you edit and save them.
 - Web searches use your city, budget, bedrooms, pets, move date and must-haves. Names and where you go each day are left out.
+- Rooms built from photos without printed sizes are estimates. Measure before you rely on them.
 - Never send money before you've seen a place.
 
 ## Change it
@@ -70,6 +72,7 @@ Everything is in `index.html`; there is no build step.
 | What Claude pulls out of a listing | `FACTS`, `readListing` |
 | How Claude judges a place | `judge` |
 | How Claude searches | `findBox` |
+| Furniture you can add, and its starting size | `KIND` |
 | Dollars and square feet | `money`, `sq ft` |
 | Colors | `:root` at the top of the styles |
 
